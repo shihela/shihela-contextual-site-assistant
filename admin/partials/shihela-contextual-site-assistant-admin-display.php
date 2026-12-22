@@ -122,6 +122,14 @@ $shihela_visibility_label  = isset( $shihela_visibility_labels[ $shihela_context
 					<span class="dashicons dashicons-admin-appearance"></span>
 					<span class="tab-label"><?php esc_html_e( 'General & Branding', 'shihela-contextual-site-assistant' ); ?></span>
 				</button>
+				<?php
+				/**
+				 * Action hook to register additional sidebar tabs (e.g. PRO Proactive Triggers, WooCommerce).
+				 *
+				 * @since 1.5.1
+				 */
+				do_action( 'shihela_assistant_admin_tabs_nav' );
+				?>
 				<button type="button" class="shihela-admin-tab-btn" data-tab="tab-whatsapp" role="tab" aria-selected="false">
 					<span class="dashicons dashicons-whatsapp"></span>
 					<span class="tab-label"><?php esc_html_e( 'WhatsApp & CS', 'shihela-contextual-site-assistant' ); ?></span>
@@ -234,30 +242,41 @@ $shihela_visibility_label  = isset( $shihela_visibility_labels[ $shihela_context
 								</div>
 							</div>
 
-							<div class="shihela-toggle-card">
-								<div class="shihela-toggle-info">
-									<strong><?php esc_html_e( 'Enable Proactive Greeting Bubble', 'shihela-contextual-site-assistant' ); ?></strong>
-									<p><?php esc_html_e( 'Show a dismissible greeting callout beside the launcher button after a short delay to encourage visitor engagement.', 'shihela-contextual-site-assistant' ); ?></p>
+							<?php
+							/**
+							 * Filter whether to render the basic Free proactive greeting controls in General & Branding.
+							 * PRO extensions disable this to prevent duplicate controls and manage triggers in their own tab.
+							 *
+							 * @since 1.5.1
+							 * @param bool $show True to display Free greeting settings.
+							 */
+							if ( apply_filters( 'shihela_assistant_show_free_greeting_settings', true ) ) :
+							?>
+								<div class="shihela-toggle-card">
+									<div class="shihela-toggle-info">
+										<strong><?php esc_html_e( 'Enable Proactive Greeting Bubble', 'shihela-contextual-site-assistant' ); ?></strong>
+										<p><?php esc_html_e( 'Show a dismissible greeting callout beside the launcher button after a short delay to encourage visitor engagement.', 'shihela-contextual-site-assistant' ); ?></p>
+									</div>
+									<label class="shihela-switch">
+										<input type="checkbox" name="shihela_contextual_site_assistant_greeting_enable" value="1" <?php checked( $shihela_contextual_site_assistant_greeting_enable, '1' ); ?>>
+										<span class="shihela-slider"></span>
+									</label>
 								</div>
-								<label class="shihela-switch">
-									<input type="checkbox" name="shihela_contextual_site_assistant_greeting_enable" value="1" <?php checked( $shihela_contextual_site_assistant_greeting_enable, '1' ); ?>>
-									<span class="shihela-slider"></span>
-								</label>
-							</div>
 
-							<div class="shihela-form-row">
-								<div class="shihela-contextual-site-assistant-form-group col-half">
-									<label for="shihela_contextual_site_assistant_greeting_text"><?php esc_html_e( 'Proactive Greeting Text', 'shihela-contextual-site-assistant' ); ?></label>
-									<input type="text" name="shihela_contextual_site_assistant_greeting_text" id="shihela_contextual_site_assistant_greeting_text" value="<?php echo esc_attr( $shihela_contextual_site_assistant_greeting_text ); ?>" class="regular-text shihela-contextual-site-assistant-input" placeholder="<?php esc_attr_e( 'Need help with this page? Ask me!', 'shihela-contextual-site-assistant' ); ?>">
-									<p class="description"><?php esc_html_e( 'Short callout text shown next to the floating button.', 'shihela-contextual-site-assistant' ); ?></p>
-								</div>
+								<div class="shihela-form-row">
+									<div class="shihela-contextual-site-assistant-form-group col-half">
+										<label for="shihela_contextual_site_assistant_greeting_text"><?php esc_html_e( 'Proactive Greeting Text', 'shihela-contextual-site-assistant' ); ?></label>
+										<input type="text" name="shihela_contextual_site_assistant_greeting_text" id="shihela_contextual_site_assistant_greeting_text" value="<?php echo esc_attr( $shihela_contextual_site_assistant_greeting_text ); ?>" class="regular-text shihela-contextual-site-assistant-input" placeholder="<?php esc_attr_e( 'Need help with this page? Ask me!', 'shihela-contextual-site-assistant' ); ?>">
+										<p class="description"><?php esc_html_e( 'Short callout text shown next to the floating button.', 'shihela-contextual-site-assistant' ); ?></p>
+									</div>
 
-								<div class="shihela-contextual-site-assistant-form-group col-half">
-									<label for="shihela_contextual_site_assistant_greeting_delay"><?php esc_html_e( 'Greeting Delay (Seconds)', 'shihela-contextual-site-assistant' ); ?></label>
-									<input type="number" name="shihela_contextual_site_assistant_greeting_delay" id="shihela_contextual_site_assistant_greeting_delay" value="<?php echo esc_attr( $shihela_contextual_site_assistant_greeting_delay ); ?>" min="1" max="120" class="small-text shihela-contextual-site-assistant-input">
-									<p class="description"><?php esc_html_e( 'Seconds to wait before showing the greeting bubble (1–120).', 'shihela-contextual-site-assistant' ); ?></p>
+									<div class="shihela-contextual-site-assistant-form-group col-half">
+										<label for="shihela_contextual_site_assistant_greeting_delay"><?php esc_html_e( 'Greeting Delay (Seconds)', 'shihela-contextual-site-assistant' ); ?></label>
+										<input type="number" name="shihela_contextual_site_assistant_greeting_delay" id="shihela_contextual_site_assistant_greeting_delay" value="<?php echo esc_attr( $shihela_contextual_site_assistant_greeting_delay ); ?>" min="1" max="120" class="small-text shihela-contextual-site-assistant-input">
+										<p class="description"><?php esc_html_e( 'Seconds to wait before showing the greeting bubble (1–120).', 'shihela-contextual-site-assistant' ); ?></p>
+									</div>
 								</div>
-							</div>
+							<?php endif; ?>
 
 							<div class="shihela-contextual-site-assistant-form-group">
 								<label for="shihela_contextual_site_assistant_privacy_notice"><?php esc_html_e( 'Footer Privacy / GDPR Consent Notice (Optional)', 'shihela-contextual-site-assistant' ); ?></label>
@@ -267,6 +286,15 @@ $shihela_visibility_label  = isset( $shihela_visibility_labels[ $shihela_context
 						</div>
 					</div>
 				</div>
+
+				<?php
+				/**
+				 * Action hook to render additional tab panels inside the main settings form.
+				 *
+				 * @since 1.5.1
+				 */
+				do_action( 'shihela_assistant_admin_tabs_panels' );
+				?>
 
 				<!-- Tab 2: WhatsApp & CS Integration (v1.2.0) -->
 				<div class="shihela-admin-tab-panel" id="tab-whatsapp" role="tabpanel" style="display: none;">

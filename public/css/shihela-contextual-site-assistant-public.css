@@ -2,6 +2,7 @@
  * Public CSS styles for Shihela Contextual Site Assistant Chatbot Widget
  */
 
+:host,
 :root {
 	--shihela-accent: #4f46e5;
 	--shihela-bg-light: #ffffff;
@@ -141,17 +142,20 @@
 .shihela-contextual-site-assistant-panel-header {
 	background: linear-gradient(135deg, var(--shihela-accent) 0%, rgba(0, 0, 0, 0.05) 100%), var(--shihela-accent);
 	color: #ffffff;
-	padding: 16px 20px;
+	padding: 14px 16px;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
+	gap: 8px;
 	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
 }
 
 .shihela-contextual-site-assistant-header-bot-info {
 	display: flex;
 	align-items: center;
-	gap: 12px;
+	gap: 10px;
+	min-width: 0;
+	flex: 1;
 }
 
 .shihela-contextual-site-assistant-avatar {
@@ -183,7 +187,15 @@
 .shihela-contextual-site-assistant-bot-details {
 	display: flex;
 	flex-direction: column;
-	max-width: 170px;
+	min-width: 0;
+	flex: 1;
+}
+
+.shihela-contextual-site-assistant-header-actions {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	flex-shrink: 0;
 }
 
 .shihela-contextual-site-assistant-bot-title {
@@ -367,10 +379,11 @@
 .shihela-contextual-site-assistant-chat-form {
 	display: flex;
 	align-items: center;
+	gap: 6px;
 	background-color: #f8fafc;
 	border: 1px solid var(--shihela-border-color);
 	border-radius: 24px;
-	padding: 4px 4px 4px 14px;
+	padding: 5px 6px 5px 10px;
 	transition: border-color 0.2s, box-shadow 0.2s;
 }
 
@@ -517,7 +530,7 @@
 .shihela-contextual-site-assistant-chip {
 	background: #ffffff;
 	color: var(--shihela-accent);
-	border: 1px solid rgba(79, 70, 229, 0.25);
+	border: 1px solid color-mix(in srgb, var(--shihela-accent) 35%, transparent);
 	border-radius: 16px;
 	padding: 5px 12px;
 	font-size: 12px;
@@ -534,7 +547,7 @@
 	color: #ffffff;
 	border-color: var(--shihela-accent);
 	transform: translateY(-1px);
-	box-shadow: 0 3px 8px rgba(79, 70, 229, 0.25);
+	box-shadow: 0 3px 8px color-mix(in srgb, var(--shihela-accent) 30%, transparent);
 }
 
 .shihela-contextual-site-assistant-chip:active {

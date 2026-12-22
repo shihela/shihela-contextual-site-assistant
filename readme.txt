@@ -3,7 +3,7 @@ Contributors: shihela
 Tags: ai-client, customer-support, lead-generation, ai-assistant, wordpress-ai
 Requires at least: 7.0
 Tested up to: 7.2
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -74,6 +74,11 @@ Yes. You can manage and switch your AI providers globally inside WordPress under
 6. scsa-6.png - Captured customer leads management panel in the WordPress dashboard.
 
 == Changelog ==
+
+= 1.5.1 =
+* Fix: Updated Shadow DOM CSS variables selector to `:host, :root` so accent colors, buttons, and companion extensions render with proper contrast inside Shadow DOM.
+* Enhancement: Added native admin tab extensibility hooks (`shihela_assistant_admin_tabs_nav`, `shihela_assistant_admin_tabs_panels`, and `shihela_assistant_show_free_greeting_settings`) for cleaner modular extension integration.
+* UI/UX: Improved chat widget header spacing and quick suggestion chip border styling using the active accent color.
 
 = 1.5.0 =
 * Feature: Added Basic Read-Only WooCommerce Product Context (price, sale price, SKU, stock status, categories, short description, and attributes) on product pages.
